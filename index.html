@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account Bundle (Single File)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="login.css" />
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar hidden" id="topbar">
+      <div
+        class="container-wide"
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div class="logo">My Account</div>
+        <nav>
+          <button id="logoutBtn" class="btn outline small">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- Views are injected by JS based on hash -->
+    </main>
+
+    <template id="homeTpl">
+      <section class="centered">
+        <div class="card home-card">
+          <h1>Welcome</h1>
+          <p>Create an account or login to continue.</p>
+          <div class="home-actions">
+            <a class="btn primary" href="#register">Create Account</a>
+            <a class="btn outline" href="#login">Login</a>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="registerTpl">
+      <section class="centered">
+        <form id="registerForm" class="card form-card" novalidate>
+          <h2>Create Your <span class="accent">Account</span></h2>
+          <label class="input-group"
+            ><i class="fa-solid fa-user"></i
+            ><input
+              id="firstName"
+              name="firstName"
+              type="text"
+              placeholder="First Name"
+              required
+          /></label>
+          <label class="input-group"
+            ><i class="fa-solid fa-user-tag"></i
+            ><input
+              id="userName"
+              name="userName"
+              type="text"
+              placeholder="User Name"
+              required
+          /></label>
+          <label class="input-group"
+            ><i class="fa-solid fa-envelope"></i
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+          /></label>
+          <label class="input-group"
+            ><i class="fa-solid fa-lock"></i
+            ><input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Password"
+              required
+              aria-describedby="pwdHelp"
+          /></label>
+          <div id="pwdHelp" class="muted">
+            Password: min 8 chars, 1 uppercase, 1 number, 1 special char.
+          </div>
+          <button id="registerBtn" class="btn primary" type="submit">
+            Create Account
+          </button>
+          <div
+            id="registerLoader"
+            class="loader hidden"
+            aria-hidden="true"
+          ></div>
+          <p class="muted small">
+            Already have an account? <a href="#login">Login</a>
+          </p>
+        </form>
+      </section>
+    </template>
+
+    <template id="loginTpl">
+      <section class="centered">
+        <form id="loginForm" class="card form-card" novalidate>
+          <h2>Welcome Back <span class="accent">Login</span></h2>
+          <label class="input-group"
+            ><i class="fa-solid fa-envelope"></i
+            ><input
+              id="loginEmail"
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+          /></label>
+          <label class="input-group"
+            ><i class="fa-solid fa-lock"></i
+            ><input
+              id="loginPassword"
+              name="password"
+              type="password"
+              placeholder="Password"
+              required
+          /></label>
+          <label class="check"
+            ><input id="remember" type="checkbox" /> Remember me</label
+          >
+          <button id="loginBtn" class="btn primary" type="submit">Login</button>
+          <div id="loginLoader" class="loader hidden" aria-hidden="true"></div>
+          <p class="muted small">
+            Don't have an account? <a href="#register">Create one</a>
+          </p>
+        </form>
+      </section>
+    </template>
+
+    <template id="dashboardTpl">
+      <section class="centered dashboard-main">
+        <div class="card dashboard-card">
+          <h2>Hello, <span id="dashName"></span></h2>
+          <p id="dashEmail" class="muted"></p>
+          <section class="profile-box">
+            <div>
+              <strong>Username:</strong> <span id="dashUsername"></span>
+            </div>
+            <div><strong>Joined:</strong> <span id="dashJoined"></span></div>
+          </section>
+          <div class="actions"><a href="#" class="btn">Home</a></div>
+        </div>
+      </section>
+    </template>
+  </body>
+</html>
